@@ -61,3 +61,8 @@ html,body{height:100%;overflow:hidden;background:var(--bg);font-family:'Cormoran
 .slide[data-i="0"] .ser{font-size:clamp(17px,5vw,22px)}
 .slide[data-i="0"] .dg:nth-of-type(2){top:3%!important;right:4%!important}
 .slide[data-i="0"] .dg:nth-of-type(3){bottom:14%!important;left:8%!important}
+/* angka tanggal + th */
+.num sup{font-size:.3em;letter-spacing:0;align-self:flex-start;margin-top:.12em;margin-left:.04em;font-weight:700}
+/* tombol musik */
+#mus{position:fixed;top:12px;right:12px;z-index:90;width:40px;height:40px;border-radius:50%;border:1.5px solid #8b1d2c;background:#f2e8d3ee;color:var(--red);font-size:19px;line-height:1;cursor:pointer;box-shadow:0 3px 10px #0004;padding:0}
+#mus.on{animation:beat 1.6s infinite}
