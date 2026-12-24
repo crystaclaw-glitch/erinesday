@@ -1,5 +1,5 @@
 // ✏️ UBAH DI SINI SAJA: semua tampilan umur & nama otomatis ikut berubah
-const BIRTHDAY_CONFIG={name:"Erine",day:16,month:12,reasons:16,nickname:"My Favorite Girl",birthdayMessage:"Another beautiful chapter begins.",music:"music/lagu.mp3",musicVolume:.6};
+const BIRTHDAY_CONFIG={name:"Erine",day:16,month:12,reasons:16,nickname:"My Favorite Girl",birthdayMessage:"Another beautiful chapter begins.",music:"music.mp3",musicVolume:.6};
 const D=BIRTHDAY_CONFIG.day,R=BIRTHDAY_CONFIG.reasons,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rnd=a=>a[Math.random()*a.length|0],vib=n=>navigator.vibrate&&navigator.vibrate(n);
 $$('[data-rn]').forEach(e=>e.textContent=R);$$('[data-name]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.name);$$('[data-nick]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.nickname);
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('show'),Math.max(3000,m.length*60))}
@@ -75,7 +75,7 @@ function setMus(on){mb.classList.toggle('on',on);mb.textContent=on?'♫':'♪'}
 function playMus(){return au.play().then(()=>{started=true;setMus(true)}).catch(()=>{})}
 let noSong=false;au.addEventListener('error',()=>{noSong=true});
 ['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,e=>{if(!started&&!userOff&&!(e.target.closest&&e.target.closest('#mus')))playMus()},{passive:true}));
-mb.onclick=e=>{e.stopPropagation();if(noSong){toast('Lagu belum ada: taruh di music/lagu.mp3');return}if(au.paused){userOff=false;playMus()}else{userOff=true;au.pause();setMus(false)}};
+mb.onclick=e=>{e.stopPropagation();if(noSong){toast('Lagu belum ada: taruh di music.mp3');return}if(au.paused){userOff=false;playMus()}else{userOff=true;au.pause();setMus(false)}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(started&&!userOff)au.play().catch(()=>{})});
 playMus();
 go(0);
