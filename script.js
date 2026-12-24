@@ -2,7 +2,7 @@
 const BIRTHDAY_CONFIG={name:"Erine",day:16,month:12,reasons:16,nickname:"My Favorite Girl",birthdayMessage:"Another beautiful chapter begins.",music:"music/lagu.mp3",musicVolume:.6};
 const D=BIRTHDAY_CONFIG.day,R=BIRTHDAY_CONFIG.reasons,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],rnd=a=>a[Math.random()*a.length|0],vib=n=>navigator.vibrate&&navigator.vibrate(n);
 $$('[data-rn]').forEach(e=>e.textContent=R);$$('[data-name]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.name);$$('[data-nick]').forEach(e=>e.textContent=BIRTHDAY_CONFIG.nickname);
-function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('show'),3000)}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t.h);t.h=setTimeout(()=>t.classList.remove('show'),Math.max(3000,m.length*60))}
 // confetti
 const cv=$('#cf'),x=cv.getContext('2d');let Q=[],run=0;const rs=()=>{cv.width=innerWidth;cv.height=innerHeight};rs();addEventListener('resize',rs);
 function burst(px,py,n=80){const cols=['#8b1d2c','#d9a7ab','#f2e8d3','#d4af6a','#fff'];for(let i=0;i<n;i++)Q.push({x:px,y:py,vx:(Math.random()-.5)*14,vy:-Math.random()*12-3,r:Math.random()*6+4,c:cols[i%5],a:1,t:Math.random()*6,vt:(Math.random()-.5)*.3,h:Math.random()<.35});if(!run){run=1;loop()}}
@@ -23,9 +23,10 @@ $('#num').onclick=e=>{const n=$('#num');n.classList.remove('bn');void n.offsetWi
 // slide 2 calendar
 const now=new Date(),BM=BIRTHDAY_CONFIG.month-1,BY=now.getFullYear(),dm=new Date(BY,BM+1,0).getDate(),fd=new Date(BY,BM,1).getDay();
 $('#mo').textContent=new Date(BY,BM,1).toLocaleDateString('id-ID',{month:'long',year:'numeric'});
-const MS=['Hari ini kamu cukup. Titik. 💗','Ada seseorang yang diam-diam bersyukur kamu ada.','Kamu lebih kuat dari hari kemarin.','Istirahat itu bukan menyerah.','Semesta sedang menyiapkan sesuatu yang manis untukmu.','Senyummu mengubah suasana ruangan.','Tidak apa-apa kalau hari ini pelan-pelan.','Kamu dicintai, bahkan di hari-hari biasa.'];
+// pesan kalender: urutan = tanggal 1 sampai 31
+const MS=["I genuinely wish you nothing but the best.", "I hope life continues to be kind to you.", "May you find happiness in everything you do.", "I hope you achieve everything you've been working towards.", "Please take good care of yourself.", "I will always appreciate the memories we shared.", "I hope life brings you endless opportunities.", "You deserve every bit of happiness that comes your way.", "I sincerely hope everything works out for you.", "May your future be filled with beautiful possibilities.", "I hope you find peace in every chapter of your life.", "Never stop growing into the person you aspire to be.", "I wish you success in everything you pursue.", "I hope you always have reasons to be grateful.", "Despite everything, I still wish you well.", "Today is your day! I'm sorry this message is coming a little late, but I still wanted to take a moment to wish you all the best.", "I hope you find comfort in the little things.", "Thank you for the moments that once meant so much.", "I hope your efforts lead you to something meaningful.", "May happiness find its way into your life.", "I sincerely hope you never settle for less than you deserve.", "I hope you continue to discover beautiful things about life.", "May every challenge lead you to something better.", "I wish you nothing but peace and fulfillment.", "I hope you remain happy with the choices you make.", "Some memories will always be worth appreciating.", "I hope the future holds wonderful things for you.", "May you always find the strength to move forward.", "I'm grateful that our paths crossed.", "I hope you become everything you've always wanted to be.", "Wishing you a lifetime of happiness and success."];
 let g='';['M','S','S','R','K','J','S'].forEach(d=>g+=`<span class="w">${d}</span>`);for(let i=0;i<fd;i++)g+='<span class="w"></span>';for(let d=1;d<=dm;d++)g+=`<span ${d==D?'class="td" data-td':''}>${d}</span>`;$('#gr').innerHTML=g;
-$$('#gr span:not(.w)').forEach(s=>s.onclick=e=>{if(s.hasAttribute('data-td')){mid();toast('💌 Tanggal '+D+' adalah harimu. Dunia sedang berpesta diam-diam untukmu.')}else{toast(rnd(MS));pop(e.clientX,e.clientY,'♥')}});
+$$('#gr span:not(.w)').forEach(s=>s.onclick=e=>{toast(MS[+s.textContent-1]);if(s.hasAttribute('data-td'))mid();else pop(e.clientX,e.clientY,'♥')});
 $('#hb').onclick=()=>{toast('The sweetest soul, edisi tanggal '+D+' 🌹');burst(innerWidth/2,innerHeight/2,40)};
 // slide 3 wish
 const cake=$('#cake');let lit=0;
@@ -39,7 +40,11 @@ $$('[data-t]').forEach(e=>e.addEventListener('click',ev=>{toast(e.dataset.t);pop
 $('#hw').onclick=e=>{$('.hp').classList.toggle('col');burst(e.clientX,e.clientY,40);toast($('.hp').classList.contains('col')?'Film selesai dicuci: warna aslimu muncul 🎞️':'Kembali ke hitam putih klasik 🎞️')};
 $('#hs').onclick=e=>{burst(e.clientX,e.clientY,70);toast('Forever young, selamanya muda di hatiku ♡')};
 // slide 5 envelope
-const LETTER=`Untuk ${BIRTHDAY_CONFIG.name}, kesayanganku.\n\nKalau kamu membaca ini, berarti satu tahun lagi sudah berhasil kamu lewati. Aku ingin kamu tahu bahwa aku bangga sekali padamu: pada caramu bertahan di hari-hari yang berat, pada caramu tetap baik walau dunia tidak selalu baik, dan pada caramu mencintai dengan tulus.\n\nTerima kasih sudah ada. Semoga di tahun yang baru ini kamu lebih sayang pada dirimu sendiri, lebih banyak tertawa, dan lebih sering dipeluk oleh hal-hal baik. Apa pun yang terjadi, aku di sini.\n\nSelamat ulang tahun, ${BIRTHDAY_CONFIG.nickname}. ♡`;
+const LETTER=`Untuk ${BIRTHDAY_CONFIG.name}.
+
+Kalau kamu membaca ini, berarti satu tahun lagi sudah berhasil kamu lewati. Aku ingin meminta maaf kalau ucapan ini telat, tapi aku tetap mau ngucapin dan berharap semoga hari kemarin menjadi salah satu hari yang menyenangkan buat kamu. Semoga di umur yang baru ini, kamu selalu diberi kesehatan, kebahagiaan, dan banyak hal baik. Semoga semua yang sedang kamu usahakan bisa tercapai satu per satu, dan semoga hidupmu selalu punya cara untuk membawa kamu ke tempat-tempat yang baik.
+
+Terlepas dari bagaimana cerita kita berakhir, aku tetap bersyukur pernah mengenal kamu dan punya banyak kenangan bersama. Aku harap kamu selalu dikelilingi orang-orang baik, bisa terus berkembang, dan menemukan kebahagiaan dalam setiap proses yang kamu jalani. Jaga diri baik-baik, jangan lupa bahagia, dan semoga tahun ini jauh lebih baik dari tahun sebelumnya. Sekali lagi, selamat bertambah usia.`;
 $('#lb').innerHTML=LETTER.split('\n\n').map(p=>`<p style="margin-bottom:10px">${p}</p>`).join('');
 $('#seal').onclick=e=>{e.stopPropagation();$('#env').classList.add('open');burst(e.clientX,e.clientY,40);$('#et').textContent='ketuk suratnya untuk membaca 📖'};
 $('#lt').onclick=e=>{if($('#env').classList.contains('open')){e.stopPropagation();$('#lm').classList.add('on');mid()}};
@@ -56,7 +61,7 @@ $$('.pf').forEach(f=>f.onclick=e=>{toast(TH[f.dataset.k][1]);burst(e.clientX,e.c
 const WS=['orang-orang yang tulus','kesempatan baru','tidur yang nyenyak','keberhasilan dalam semua yang kamu perjuangkan','kekuatan melewati apa pun','cinta yang tenang','kebaikan di setiap langkah','ketenangan hati','hari-hari yang baik','kejutan-kejutan indah','kenangan yang berharga','berkah tak terhitung','kedamaian','tawa tanpa alasan'];
 $('#wds').innerHTML=WS.map(w=>`<span style="--r:${(Math.random()*6-3).toFixed(1)}deg">${w}</span>`).join('');let wd=0;
 $$('#wds span').forEach(s=>s.onclick=e=>{if(s.classList.contains('on'))return;s.classList.add('on');wd++;toast('Semoga hidup memberimu '+s.textContent+' ♡');pop(e.clientX,e.clientY,'✨');if(wd==WS.length){mid()}});
-$$('.gs svg').forEach((g,i)=>g.onclick=e=>{g.classList.remove('shk');void g.offsetWidth;g.classList.add('shk');burst(e.clientX,e.clientY,40);toast(['Hadiah pertama: pelukan dariku 🤗','Hadiah kedua: waktu yang tenang untukmu 🌙','Hadiah ketiga: seribu alasan untuk tersenyum 🌷'][i])});
+$$('.gs svg').forEach((g,i)=>g.onclick=e=>{g.classList.remove('shk');void g.offsetWidth;g.classList.add('shk');burst(e.clientX,e.clientY,40);toast(['Hadiah pertama: Pelukan dan support jauh dariku.','Hadiah kedua: waktu yang tenang untukmu','Hadiah ketiga: seribu alasan untuk tersenyum'][i])});
 // slide 9 locket
 $('#lk').onclick=e=>{const l=$('#lk');l.classList.toggle('open');if(l.classList.contains('open')){mid();$('#lp').textContent='dulu dan sekarang, kamu tetap luar biasa ✨';toast(`Selamat ulang tahun, ${BIRTHDAY_CONFIG.nickname} ♡`)}else $('#lp').textContent='ketuk liontinnya 🔓'};
 $$('.cds i').forEach(i=>i.onclick=e=>{i.classList.toggle('off');if(i.classList.contains('off'))toast('Satu doa lagi terkirim 🕯️')});
@@ -68,9 +73,9 @@ const mb=document.createElement('button');mb.id='mus';mb.textContent='♪';mb.ti
 let userOff=false,started=false;
 function setMus(on){mb.classList.toggle('on',on);mb.textContent=on?'♫':'♪'}
 function playMus(){return au.play().then(()=>{started=true;setMus(true)}).catch(()=>{})}
-au.addEventListener('error',()=>{mb.style.display='none'});
-['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,()=>{if(!started&&!userOff)playMus()},{passive:true}));
-mb.onclick=e=>{e.stopPropagation();if(au.paused){userOff=false;playMus()}else{userOff=true;au.pause();setMus(false)}};
+let noSong=false;au.addEventListener('error',()=>{noSong=true});
+['pointerdown','touchend','click','keydown'].forEach(ev=>addEventListener(ev,e=>{if(!started&&!userOff&&!(e.target.closest&&e.target.closest('#mus')))playMus()},{passive:true}));
+mb.onclick=e=>{e.stopPropagation();if(noSong){toast('Lagu belum ada: taruh di music/lagu.mp3');return}if(au.paused){userOff=false;playMus()}else{userOff=true;au.pause();setMus(false)}};
 document.addEventListener('visibilitychange',()=>{if(document.hidden)au.pause();else if(started&&!userOff)au.play().catch(()=>{})});
 playMus();
 go(0);
